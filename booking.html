@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Event Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #1a1a1a;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Header Styles */
+        .booking-header {
+            background: #2a2a2a;
+            padding: 20px 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 2px solid #ffd700;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .home-btn {
+            background: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Main Container */
+        .bookings-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .bookings-title {
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .bookings-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 15px auto 0;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Booking Cards */
+        .bookings-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .booking-card {
+            background: #2a2a2a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #ffd700;
+        }
+
+        .booking-header-gold {
+            background: #ffd700;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1a1a1a;
+        }
+
+        .booking-id {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-status {
+            background: #1a1a1a;
+            color: #ffd700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .booking-body {
+            padding: 30px;
+            background: #222;
+        }
+
+        .booking-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-section {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffd70040;
+        }
+
+        .section-title {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #ffd70040;
+            padding-bottom: 10px;
+        }
+
+        .event-info-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        .info-label {
+            width: 120px;
+            color: #aaa;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #ffd700;
+            font-weight: 500;
+        }
+
+        /* Cart Items Table */
+        .cart-items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-items-table th {
+            text-align: left;
+            padding: 12px 5px;
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .cart-items-table td {
+            padding: 10px 5px;
+            border-bottom: 1px solid #444;
+            color: #fff;
+        }
+
+        .cart-items-table tfoot td {
+            padding-top: 15px;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .item-category {
+            background: #ffd70020;
+            color: #ffd700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .booking-footer {
+            padding: 20px 30px;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #ffd700;
+        }
+
+        .total-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .total-amount span {
+            color: #aaa;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .add-items-btn, .confirm-btn, .bill-review-btn, .cancel-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .add-items-btn {
+            background: #ffd700;
+            color: #1a1a1a;
+        }
+
+        .confirm-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .bill-review-btn {
+            background: #ffd700;
+            color: #1a1a1a;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+
+        /* Custom Alert Styles */
+        .custom-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2a2a2a;
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 2000;
+            text-align: center;
+            min-width: 350px;
+            max-width: 450px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .custom-alert.success-alert {
+            border-color: #4CAF50;
+        }
+
+        .custom-alert.success-alert .alert-icon {
+            color: #4CAF50;
+        }
+
+        .custom-alert.cancel-alert {
+            border-color: #ff6b6b;
+        }
+
+        .custom-alert.cancel-alert .alert-icon {
+            color: #ff6b6b;
+        }
+
+        .alert-icon {
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .alert-title {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .alert-message {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .alert-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .alert-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .alert-btn.confirm {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-btn.cancel {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .alert-btn.secondary {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+        .alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* No Bookings */
+        .no-bookings {
+            text-align: center;
+            padding: 60px 20px;
+            background: #2a2a2a;
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+        }
+
+        .no-bookings i {
+            font-size: 5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .no-bookings h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .no-bookings p {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .browse-btn {
+            background: #ffd700;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Bill Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            background: #2a2a2a;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            border: 2px solid #ffd700;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            color: #ffd700;
+            cursor: pointer;
+        }
+
+        .modal h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #billContent {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-btn.print {
+            background: #ffd700;
+            color: #1a1a1a;
+        }
+
+        .modal-btn.close-btn {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .booking-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-footer {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .booking-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="booking-header">
+        <div class="header-content">
+            <h1><i class="fas fa-calendar-check"></i> MY BOOKINGS</h1>
+            <div class="header-actions">
+                <a href="project.html" class="home-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bookings-container">
+        <h1 class="bookings-title">Your Event Bookings</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-value" id="totalBookings">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                <div class="stat-value" id="totalItems">0</div>
+                <div class="stat-label">Items Booked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                <div class="stat-value" id="totalSpent">₹0</div>
+                <div class="stat-label">Total Spent</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-value" id="upcomingEvents">0</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+        </div>
+
+        <div id="bookingsGrid" class="bookings-grid"></div>
+    </div>
+
+    <!-- Bill Modal -->
+    <div id="billModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBillModal()">&times;</span>
+            <h2><i class="fas fa-file-invoice"></i> BILL DETAILS</h2>
+            <div id="billContent"></div>
+            <div class="modal-actions">
+                <button class="modal-btn print" onclick="printBill()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <button class="modal-btn close-btn" onclick="closeBillModal()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load and display bookings
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('eventBookings')) || [];
+            const bookingsGrid = document.getElementById('bookingsGrid');
+            
+            if (!bookings || bookings.length === 0) {
+                bookingsGrid.innerHTML = `
+                    <div class="no-bookings">
+                        <i class="fas fa-calendar-times"></i>
+                        <h2>No Bookings Found</h2>
+                        <p>You haven't made any bookings yet. Check our calendar to book your event!</p>
+                        <a href="project.html" class="browse-btn">Go to Home</a>
+                    </div>
+                `;
+                updateStats([]);
+                return;
+            }
+
+            // Display bookings
+            let html = '';
+            let totalItemsCount = 0;
+            let totalSpentAmount = 0;
+            let upcomingCount = 0;
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            bookings.forEach((booking, index) => {
+                // Ensure booking has an ID
+                if (!booking.id) {
+                    booking.id = 'BK' + Date.now() + index;
+                }
+
+                // Calculate items
+                const items = booking.items || [];
+                const itemsTotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const totalAmount = booking.total || itemsTotal || 0;
+                
+                totalItemsCount += items.length;
+                totalSpentAmount += totalAmount;
+
+                // Check if upcoming
+                if (booking.eventDate) {
+                    const bookingDate = new Date(booking.eventDate);
+                    if (bookingDate >= today) {
+                        upcomingCount++;
+                    }
+                }
+
+                // Generate items HTML
+                let itemsHtml = '';
+                if (items.length > 0) {
+                    itemsHtml = `
+                        <div class="detail-section">
+                            <div class="section-title"><i class="fas fa-shopping-cart"></i> Booked Items</div>
+                            <table class="cart-items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Category</th>
+                                        <th>Qty</th>
+                                        <th>Price</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    items.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        itemsHtml += `
+                            <tr>
+                                <td>${item.name || 'Item'}</td>
+                                <td><span class="item-category">${item.category || 'General'}</span></td>
+                                <td>${item.quantity}</td>
+                                <td>₹${item.price}</td>
+                                <td>₹${itemTotal}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    itemsHtml += `
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="4" style="text-align:right;"><strong>Items Total:</strong></td>
+                                        <td><strong>₹${itemsTotal}</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                // Main booking card
+                html += `
+                    <div class="booking-card">
+                        <div class="booking-header-gold">
+                            <div class="booking-id">
+                                <i class="fas fa-ticket-alt"></i> 
+                                Booking #${index + 1}
+                            </div>
+                            <div class="booking-status">
+                                <i class="fas fa-circle"></i> ${booking.status || 'Pending'}
+                            </div>
+                        </div>
+                        <div class="booking-body">
+                            <div class="booking-details-grid">
+                                <div class="detail-section">
+                                    <div class="section-title"><i class="fas fa-calendar-alt"></i> Event Details</div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Date:</span>
+                                        <span class="info-value">${booking.eventDate || 'Not set'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Time:</span>
+                                        <span class="info-value">${booking.eventTime || 'Not set'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Type:</span>
+                                        <span class="info-value">${booking.eventType || 'Event'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Guests:</span>
+                                        <span class="info-value">${booking.guests || '0'}</span>
+                                    </div>
+                                </div>
+                                <div class="detail-section">
+                                    <div class="section-title"><i class="fas fa-user"></i> Personal Details</div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Name:</span>
+                                        <span class="info-value">${booking.name || 'Guest'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Phone:</span>
+                                        <span class="info-value">${booking.phone || 'N/A'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">Email:</span>
+                                        <span class="info-value">${booking.email || 'N/A'}</span>
+                                    </div>
+                                    <div class="event-info-row">
+                                        <span class="info-label">City:</span>
+                                        <span class="info-value">${booking.city || 'N/A'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            ${itemsHtml}
+                        </div>
+                        
+                        <div class="booking-footer">
+                            <div class="total-amount">
+                                <span>Total Amount:</span> ₹${totalAmount}
+                            </div>
+                            <div class="booking-actions">
+                                ${items.length === 0 ? 
+                                    `<a href="event.html" class="add-items-btn">
+                                        <i class="fas fa-plus-circle"></i> Add Items
+                                    </a>` : ''
+                                }
+                                <button class="confirm-btn" onclick="showConfirmAlert('${booking.id}')">
+                                    <i class="fas fa-check-circle"></i> Confirm
+                                </button>
+                                <button class="bill-review-btn" onclick="showBill('${booking.id}')">
+                                    <i class="fas fa-file-invoice"></i> View Bill
+                                </button>
+                                <button class="cancel-btn" onclick="showCancelAlert('${booking.id}')">
+                                    <i class="fas fa-times-circle"></i> Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            bookingsGrid.innerHTML = html;
+            updateStats(bookings);
+        }
+
+        // Update statistics
+        function updateStats(bookings) {
+            const totalItems = bookings.reduce((sum, b) => sum + (b.items?.length || 0), 0);
+            const totalSpent = bookings.reduce((sum, b) => {
+                const itemsTotal = (b.items || []).reduce((s, i) => s + (i.price * i.quantity), 0);
+                return sum + (b.total || itemsTotal || 0);
+            }, 0);
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const upcoming = bookings.filter(b => {
+                if (!b.eventDate) return false;
+                const bookingDate = new Date(b.eventDate);
+                return bookingDate >= today;
+            }).length;
+
+            document.getElementById('totalBookings').textContent = bookings.length;
+            document.getElementById('totalItems').textContent = totalItems;
+            document.getElementById('totalSpent').textContent = '₹' + totalSpent;
+            document.getElementById('upcomingEvents').textContent = upcoming;
+        }
+
+        // Show confirm alert
+        function showConfirmAlert(bookingId) {
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'alert-overlay';
+            document.body.appendChild(overlay);
+
+            // Create alert
+            const alert = document.createElement('div');
+            alert.className = 'custom-alert success-alert';
+            alert.innerHTML = `
+                <div class="alert-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="alert-title">Congratulations!</div>
+                <div class="alert-message">Your event has been successfully booked. We look forward to making your event memorable!</div>
+                <div class="alert-buttons">
+                    <button class="alert-btn confirm" onclick="confirmBooking('${bookingId}'); removeAlert(this)">OK</button>
+                </div>
+            `;
+            document.body.appendChild(alert);
+        }
+
+        // Show cancel alert
+        function showCancelAlert(bookingId) {
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'alert-overlay';
+            document.body.appendChild(overlay);
+
+            // Create alert
+            const alert = document.createElement('div');
+            alert.className = 'custom-alert cancel-alert';
+            alert.innerHTML = `
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="alert-title">Cancel Booking?</div>
+                <div class="alert-message">Are you really sure you want to cancel this event? This action cannot be undone.</div>
+                <div class="alert-buttons">
+                    <button class="alert-btn cancel" onclick="cancelBooking('${bookingId}'); removeAlert(this)">Yes, Cancel</button>
+                    <button class="alert-btn secondary" onclick="removeAlert(this)">No, Keep</button>
+                </div>
+            `;
+            document.body.appendChild(alert);
+        }
+
+        // Remove alert
+        function removeAlert(element) {
+            const alert = element.closest('.custom-alert');
+            const overlay = document.querySelector('.alert-overlay');
+            if (alert) alert.remove();
+            if (overlay) overlay.remove();
+        }
+
+        // Confirm booking
+        function confirmBooking(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('eventBookings')) || [];
+            const index = bookings.findIndex(b => b.id === bookingId);
+            
+            if (index !== -1) {
+                bookings[index].status = 'confirmed';
+                bookings[index].confirmedDate = new Date().toLocaleString();
+                localStorage.setItem('eventBookings', JSON.stringify(bookings));
+                loadBookings();
+            }
+        }
+
+        // Cancel booking
+        function cancelBooking(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('eventBookings')) || [];
+            const index = bookings.findIndex(b => b.id === bookingId);
+            
+            if (index !== -1) {
+                bookings[index].status = 'cancelled';
+                bookings[index].cancelledDate = new Date().toLocaleString();
+                localStorage.setItem('eventBookings', JSON.stringify(bookings));
+                loadBookings();
+            }
+        }
+
+        // Show bill
+        function showBill(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('eventBookings')) || [];
+            const booking = bookings.find(b => b.id === bookingId);
+            
+            if (!booking) {
+                alert('Booking not found!');
+                return;
+            }
+
+            const items = booking.items || [];
+            const date = new Date().toLocaleDateString();
+            const time = new Date().toLocaleTimeString();
+            const receiptNo = 'RCT-' + Date.now().toString().slice(-8);
+            
+            let itemsHtml = '';
+            let subtotal = 0;
+
+            if (items.length > 0) {
+                items.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    itemsHtml += `
+                        <tr>
+                            <td style="padding: 8px; border-bottom: 1px solid #ddd;">${item.name || 'Item'}</td>
+                            <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: center;">${item.quantity}</td>
+                            <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: right;">₹${item.price}</td>
+                            <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: right;">₹${itemTotal}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                itemsHtml = '<tr><td colspan="4" style="padding: 20px; text-align: center;">No items added yet</td></tr>';
+            }
+
+            const tax = Math.round(subtotal * 0.18);
+            const total = subtotal + tax;
+
+            const billContent = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2 style="color: #333; margin: 0;">EVENT PLANNER</h2>
+                    <p style="color: #666; margin: 5px 0;">Premium Event Management</p>
+                    <p style="color: #ffd700; font-weight: bold; margin: 5px 0;">TAX INVOICE</p>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 14px;">
+                    <div>
+                        <strong>Receipt No:</strong> ${receiptNo}<br>
+                        <strong>Date:</strong> ${date} ${time}
+                    </div>
+                    <div>
+                        <strong>Customer:</strong> ${booking.name || 'Guest'}<br>
+                        <strong>Phone:</strong> ${booking.phone || 'N/A'}
+                    </div>
+                </div>
+                
+                <div style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                    <strong>Event Details:</strong><br>
+                    ${booking.eventDate || 'N/A'} | ${booking.eventTime || 'N/A'} | ${booking.eventType || 'Event'}<br>
+                    <strong>Status:</strong> <span style="color: ${booking.status === 'confirmed' ? '#4CAF50' : '#ffd700'};">${booking.status || 'PENDING'}</span>
+                </div>
+                
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #ffd700;">
+                            <th style="padding: 12px; text-align: left;">Item</th>
+                            <th style="padding: 12px; text-align: center;">Qty</th>
+                            <th style="padding: 12px; text-align: right;">Price</th>
+                            <th style="padding: 12px; text-align: right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${itemsHtml}
+                    </tbody>
+                </table>
+                
+                <div style="border-top: 2px solid #333; margin-top: 20px; padding-top: 15px;">
+                    <div style="width: 300px; margin-left: auto;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Subtotal:</span>
+                            <span>₹${subtotal}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>GST (18%):</span>
+                            <span>₹${tax}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2em; border-top: 1px solid #ddd; padding-top: 8px; margin-top: 8px;">
+                            <span>TOTAL:</span>
+                            <span style="color: #ffd700;">₹${total}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center; color: #999; font-size: 12px;">
+                    <p>Thank you for choosing Event Planner!</p>
+                    <p>📍 Lokmanya Nagar, Aasra chowk, Hotgi road, Solapur 413003</p>
+                </div>
+            `;
+
+            document.getElementById('billContent').innerHTML = billContent;
+            document.getElementById('billModal').style.display = 'block';
+        }
+
+        // Close modal
+        function closeBillModal() {
+            document.getElementById('billModal').style.display = 'none';
+        }
+
+        // Print bill
+        function printBill() {
+            const content = document.getElementById('billContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Bill Invoice</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 40px; }
+                            table { width: 100%; border-collapse: collapse; }
+                            th { background: #ffd700; padding: 12px; text-align: left; }
+                            td { padding: 8px; border-bottom: 1px solid #ddd; }
+                        </style>
+                    </head>
+                    <body>
+                        ${content}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('billModal');
+            if (event.target === modal) {
+                closeBillModal();
+            }
+        }
+
+        // Load bookings on page load
+        document.addEventListener('DOMContentLoaded', loadBookings);
+        
+        // Listen for storage changes (updates from other tabs)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'eventBookings') {
+                loadBookings();
+            }
+        });
+    </script>
+</body>
+</html>
